@@ -1,0 +1,106 @@
+# splice-warden .gitignore
+# started this file after Renata committed her cert key TWICE in the same week
+# and then Yusuf pushed a 400MB OTDR dump to main. never again.
+
+# -- env / secrets --
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+# specifically because of what happened on 2025-11-04. you know who you are.
+secrets/
+config/local.*
+config/production.*
+vault_token
+
+# -- OTDR raw data -- (seriously these are HUGE, use the NAS like a normal person)
+*.otdr
+*.sor
+*.msor
+dumps/
+otdr_raw/
+raw_traces/
+*.trc
+# also blocking .bin because Kwabena keeps exporting full binary frames here for some reason
+*.bin
+
+# -- database / local state --
+*.sqlite
+*.sqlite3
+*.db
+db/local/
+db_dumps/
+
+# -- node stuff --
+node_modules/
+dist/
+.cache/
+.parcel-cache/
+npm-debug.log*
+yarn-error.log
+yarn-debug.log*
+.pnpm-debug.log*
+
+# -- python --
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+# nicht committen bitte
+*.ipynb_checkpoints/
+
+# -- logs -- (no I will not add log rotation, ask Marcus)
+logs/
+*.log
+splice_events_debug.log
+
+# -- OS garbage --
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+*~
+.\#*
+
+# -- editor junk --
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.suo
+.project
+.classpath
+
+# -- test artifacts --
+coverage/
+.nyc_output/
+test_output/
+*.snap.tmp
+
+# -- certs (again, third time, PLEASE) --
+# TODO: add pre-commit hook so this actually catches it -- JIRA-3341
+certs/
+ssl/
+tls/
+*.key.bak
+private_keys/
+
+# -- misc build artifacts --
+*.map
+*.min.js.map
+tmp/
+temp/
+.tmp/
